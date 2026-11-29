@@ -33,7 +33,7 @@ class RecordsController < ApplicationController
     @record.assign_attributes(record_params)
     @record.series = series
     if series&.persisted? && @record.save
-      redirect_to records_path, notice: "記録しました"
+      redirect_to records_path, notice: "更新しました"
     else
       @record.errors.add(:base, "シリーズ名を入力してください") if series_name.blank?
       @series_list = current_user.series.order(:name)

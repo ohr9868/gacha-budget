@@ -23,8 +23,20 @@
     <%= javascript_include_tag "application", "data-turbo-track": "reload", type: "module" %>
   </head>
 
-  <body class="font-yomogi h-screen bg-sky-c text-gray-800 overflow-hidden">
-    <%= render 'shared/flash_message' %>
-    <%= yield %>
+  <body class="font-yomogi h-dvh bg-sky-c text-gray-800 overflow-hidden">
+    <div class = "mx-auto flex h-full w-full max-w-[430px] flex-col">
+      <%= render "shared/header" if user_signed_in? %>
+      <%= render 'shared/flash_message' %>
+      
+      <main class="min-h-0 flex-1 overflow-y-auto px-4">
+        <%= yield %>
+      </main>
+
+      <% if user_signed_in? %>
+        <%= render "shared/home_bar" %>
+      <% else %>
+        <%= render "shared/footer" %>
+      <% end %>
+    </div>
   </body>
 </html>

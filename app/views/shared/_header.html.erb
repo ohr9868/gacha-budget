@@ -1,0 +1,7 @@
+<header class="bg-purple-100 px-4 text-center <%= content_for?(:header) ? 'py-3' : 'py-0' %>">
+  <% if content_for?(:header) %>
+    <%= yield :header %>
+  <% else %>
+    <%= link_to image_tag("logo.png", alt: "ガチャログ", class: "mx-auto h-14"), dashboard_path %>
+  <% end %>
+</header>

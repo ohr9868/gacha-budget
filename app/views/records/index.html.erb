@@ -1,4 +1,6 @@
-<h1>ガチャ記録一覧</h1>
+<% content_for :header do %>
+  <h1 class="text-xl font-bold">ガチャ記録一覧</h1>
+<% end %>
 
 <p>合計: <%= number_with_delimiter(@all_records_price) %>円</p>
 

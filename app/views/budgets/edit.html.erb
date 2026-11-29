@@ -1,4 +1,7 @@
-<h1>予算を編集する</h1>
+<% content_for :header do %>
+  <h1 class="text-xl font-bold">予算を編集する</h1>
+<% end %>
+
 <%= render "form", budget: @budget, submit_label: "更新する" %>
 <%= button_to "予算をなしにする", budget_path(@budget),
       method: :delete,

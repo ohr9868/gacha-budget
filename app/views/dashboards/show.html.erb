@@ -1,5 +1,5 @@
 <div class="space-y-5 py-5">
-<%# 今月のカード %>
+  <%# 今月のカード %>
   <section class="rounded-3xl bg-white p-5">
     <h2 class="mb-2 text-xl font-bold"><%= @month.month %>月</h2>
     <dl>
@@ -37,9 +37,12 @@
     <% else %>
       <ul>
         <% @recent_records.each do |record| %>
-          <li class="flex justify-between">
-            <span>・<%= record.played_date.strftime("%-m/%-d") %> <%= record.series.name %></span>
-            <span><%= number_with_delimiter(record.total_price) %>円</span>
+          <li class="flex justify-between gap-2">
+            <span class="flex min-w-0">
+              <span class="shrink-0">・<%= record.played_date.strftime("%-m/%-d") %>&nbsp;</span>
+              <span class="min-w-0 wrap-break-word"><%= record.series.name %></span>
+            </span>
+            <span class="shrink-0 whitespace-nowrap"><%= number_with_delimiter(record.total_price) %>円</span>
           </li>
         <% end %>
       </ul>

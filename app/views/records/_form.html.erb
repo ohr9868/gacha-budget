@@ -8,9 +8,16 @@
   <% end %>
 
   <div>
-    <%= label_tag "record_series_name", "シリーズ" %>
+    <%= f.label :played_date, "日付", class: "block mt-3" %>
+    <%= f.date_field :played_date, required: true, 
+      class: "border border-gray-300 bg-white p-2 mb-3" %>
+  </div>
+
+  <div>
+    <%= label_tag "record_series_name", "シリーズ", class: "block" %>
     <%= text_field_tag "record[series_name]", initial_series_name,
-          id: "record_series_name", list: "series-options", autocomplete: "off", required: true, class: "border border-gray-300 rounded p-1" %>
+      id: "record_series_name", list: "series-options", autocomplete: "off",
+      required: true, class: "border border-gray-300 bg-white p-2 mb-3" %>
     <datalist id="series-options">
       <% @series_list.each do |s| %>
         <option value="<%= s.name %>"></option>
@@ -19,19 +26,23 @@
   </div>
 
   <div>
-    <%= f.label :played_date, "日付" %>
-    <%= f.date_field :played_date, required: true, class: "border border-gray-300 rounded p-1" %>
+    <%= f.label :price_per_play, "1回の金額（円）", class: "block" %>
+    <%= f.number_field :price_per_play, min: 100, step: 100, required: true,
+      class: "border border-gray-300 bg-white p-2 mb-3" %>
   </div>
 
   <div>
-    <%= f.label :price_per_play, "1回の金額（円）" %>
-    <%= f.number_field :price_per_play, min: 100, required: true, class: "border border-gray-300 rounded p-1" %>
+    <%= f.label :play_count, "回数", class: "block" %>
+    <%= f.number_field :play_count, min: 1, required: true,
+      class: "border border-gray-300 bg-white p-2 mb-3" %>
   </div>
 
-  <div>
-    <%= f.label :play_count, "回数" %>
-    <%= f.number_field :play_count, min: 1, required: true, class: "border border-gray-300 rounded p-1" %>
+  <div class = "text-right px-5">
+    合計 <span class = "inline-block min-w-24 border-b border-gray-800 px-1">
+    <%= number_with_delimiter(record.price_per_play.to_i * record.play_count.to_i) %>円</span>
   </div>
-
-  <%= f.submit submit_label %>
+  <div class = "text-right px-5 mt-5">
+    <%= f.submit submit_label,
+    class: "rounded-full bg-white px-8 py-3  font-bold shadow-md ring-4 ring-purple-100 hover:bg-purple-200 transition-colors" %>
+  </div>
 <% end %>

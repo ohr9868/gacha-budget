@@ -9,19 +9,21 @@
 <%= link_to "ダッシュボードに戻る", dashboard_path %>
 
 <% if @records.present? %>
-  <table>
+  <table class = "w-full border-collapse bg-white text-center text-sm">
     <thead>
-      <tr>
+      <tr class = "bg-purple-200">
         <th>日付</th>
         <th>シリーズ</th>
         <th>1回の金額</th>
         <th>回数</th>
         <th>合計</th>
+        <th>操</th>
+        <th>作</th>
       </tr>
     </thead>
     <tbody>
       <% @records.each do |record| %>
-        <tr>
+        <tr class="whitespace-normal wrap-break-word">
           <td><%= record.played_date %></td>
           <td><%= record.series.name %></td>
           <td><%= number_with_delimiter(record.price_per_play) %>円</td>

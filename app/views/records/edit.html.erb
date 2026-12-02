@@ -1,4 +1,6 @@
-<h1>記録を編集する</h1>
+<% content_for :header do %>
+  <h1 class="text-xl font-bold">記録を編集する</h1>
+<% end %>
 
 <%= render "form", record: @record,
       initial_series_name: params.dig(:record, :series_name) || @record.series&.name,

@@ -3,7 +3,9 @@
 <% end %>
 
 <%= render "form", budget: @budget, submit_label: "更新する" %>
+<div class="flex justify-center pt-3">
 <%= button_to "予算をなしにする", budget_path(@budget),
       method: :delete,
-      form: { data: { turbo_confirm: "この月の予算を削除しますか？" } } %>
-<%= link_to "ダッシュボードに戻る", dashboard_path %>
+      form: { data: { turbo_confirm: "この月の予算を削除しますか？" } },
+      class: "rounded-full border border-pink-200 bg-pink-50 px-4 py-2 text-sm text-pink-700 hover:bg-pink-100 transition-colors" %>
+</div>

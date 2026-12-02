@@ -2,7 +2,8 @@
   <%= link_to image_tag("logo.png", alt: "ガチャログ"), root_path, class: "w-64" %>
   <h1 class="text-2xl font-bold">ログイン</h1>
 
-  <%= form_for(resource, as: resource_name, url: session_path(resource_name)) do |f| %>
+  <%= form_for(resource, as: resource_name, url: session_path(resource_name),
+    html: { class: "w-full max-w-sm" }) do |f| %>
     <div>
       <%= f.label :email, "メールアドレス", class: "block" %>
       <%= f.email_field :email, autofocus: true, autocomplete: "email", required: true,

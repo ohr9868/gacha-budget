@@ -4,3 +4,16 @@
   --font-yomogi: "Yomogi", sans-serif;
   --color-sky-c: #EEF8FF;
 }
+
+@layer components{
+  .btn {
+    @apply rounded-full px-6 py-2 shadow-md ring-3 ;
+  }
+  .btn-purple { 
+    @apply bg-white ring-purple-100 hover:bg-pink-50 transition-colors;
+  }
+
+  .btn-red { 
+    @apply bg-pink-50 ring-pink-200 text-pink-700 hover:bg-pink-100 transition-colors;
+  }
+}

@@ -1,0 +1,29 @@
+<% content_for :header do %>
+  <h1 class="text-xl font-bold">ガチャ詳細</h1>
+<% end %>
+<div class="py-3">
+  <%= link_to "一覧へ", records_path, class: "text-sm underline" %>
+
+  <table class="mt-1 w-full border-collapse bg-white">
+    <% [
+         ["日付", @record.played_date],
+         ["シリーズ",  @record.series.name],
+         ["1回の金額", "#{number_with_delimiter(@record.price_per_play)}円"],
+         ["回数", "#{@record.play_count}回"],
+         ["合計", "#{number_with_delimiter(@record.total_price)}円"]
+       ].each do |label, value| %>
+      <tr class="border border-gray-300">
+        <th class="w-2/5 whitespace-nowrap bg-purple-100 p-3 text-left font-normal"><%= label %></th>
+        <td class="p-3"><%= value %></td>
+      </tr>
+    <% end %>
+  </table>
+
+  <div class="mt-4 flex justify-between">
+    <%= button_to "削除する", record_path(@record), method: :delete,
+          form: { data: { turbo_confirm: "本当に削除しますか？" } },
+          class: "btn btn-red" %>
+    <%= link_to "編集する", edit_record_path(@record),
+          class: "btn btn-purple" %>
+  </div>
+</div>

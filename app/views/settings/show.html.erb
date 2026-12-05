@@ -1,0 +1,18 @@
+<% content_for :header do %>
+  <h1 class="text-xl font-bold">設定</h1>
+<% end %>
+<div class="flex flex-col items-center gap-8 py-10">
+    <%= button_to "ログアウト", destroy_user_session_path, method: :delete,
+        class: "w-full border border-gray-400 bg-white py-2 text-center text-xl",
+        form: { 
+            class: "w-3/5",
+            data: { turbo_confirm: "ログアウトしますか？" } } %>
+    <%= link_to "#", class: "block w-3/5 border border-gray-400 bg-white py-2 text-center" do %>
+      <span class="block">プライバシーポリシー</span>
+      <span class="block text-xm">※準備中</span>
+    <% end %>
+    <%= link_to "#", class: "block w-3/5 border border-gray-400 bg-white py-2 text-center" do %>
+      <span class="block">利用規約</span>
+      <span class="block text-xm">※準備中</span>
+    <% end %>
+</div>

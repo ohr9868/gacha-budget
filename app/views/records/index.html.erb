@@ -10,11 +10,8 @@
       <tr class = "bg-purple-200">
         <th class="w-[15%] p-1">日付</th>
         <th class="w-[30%] p-1">シリーズ</th>
-        <th class="w-[15%] p-1">1回の金額</th>
-        <th class="w-[10%] p-1">回数</th>
         <th class="w-[15%] p-1">合計</th>
-        <th class="w-[10%] p-1">操</th>
-        <th class="w-[10%] p-1 ">作</th>
+        <th class="w-[10%] p-1">詳細</th>
       </tr>
     </thead>
     <tbody>
@@ -22,11 +19,8 @@
         <tr class="border border-gray-300">
           <td class="p-1"><%= record.played_date %></td>
           <td class="wrap-break-word p-1"><%= record.series.name %></td>
-          <td class="p-1"><%= number_with_delimiter(record.price_per_play) %>円</td>
-          <td class="p-1"><%= record.play_count %></td>
           <td class="p-1"><%= number_with_delimiter(record.total_price) %>円</td>
-          <td class="p-1"><%= link_to "編集", edit_record_path(record) %></td>
-          <td class="p-1"><%= button_to "削除", record_path(record), method: :delete, form: { data: { turbo_confirm: "本当に削除しますか？" } } %></td>
+          <td class="p-1"><%= link_to "▲", record_path(record) %></td>
         </tr>
       <% end %>
     </tbody>

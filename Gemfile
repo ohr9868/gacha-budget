@@ -43,6 +43,7 @@ gem "thruster", require: false
 gem "image_processing", "~> 2.0"
 
 gem "devise"
+gem "rails-i18n"
 
 group :development, :test do
   # See https://guides.rubyonrails.org/debugging_rails_applications.html#debugging-with-the-debug-gem

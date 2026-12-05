@@ -3,7 +3,7 @@
     <% [ ["ホーム", "dashboard.png", dashboard_path],
          ["記録", "record.png", new_record_path],
          ["一覧",   "list.png", records_path],
-         ["設定",   "settings.png", "#"]
+         ["設定",   "settings.png", setting_path]
        ].each do |label, icon, path| %>
       <li>
         <%= link_to path, class: "flex flex-col items-center gap-0.5 text-[10px]" do %>

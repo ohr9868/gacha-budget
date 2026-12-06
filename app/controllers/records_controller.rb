@@ -2,7 +2,8 @@ class RecordsController < ApplicationController
   before_action :authenticate_user!
   before_action :set_record, only: %i[show edit update destroy]
   def index
-    @records = current_user.records.includes(:series).order(played_date: :desc, id: :desc)
+    @month = target_month
+    @records = current_user.records.includes(:series).where(played_date: @month.all_month).order(played_date: :desc, id: :desc)
     @all_records_price = @records.sum("price_per_play * play_count")
   end
 
@@ -63,5 +64,11 @@ class RecordsController < ApplicationController
 
   def record_params
     params.expect(record: [ :played_date, :price_per_play, :play_count ])
+  end
+
+  def target_month
+    @target_month ||= Date.strptime(params[:month].to_s, "%Y-%m")
+  rescue ArgumentError
+    Date.current.beginning_of_month
   end
 end

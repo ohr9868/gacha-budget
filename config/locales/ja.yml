@@ -1,0 +1,38 @@
+ja:
+  errors:
+    messages:
+      not_saved:
+        one: "エラーが1件あります"
+        other: "エラーが%{count}件あります"
+  activerecord:
+    models:
+      record: 記録
+      series: シリーズ
+      budget: 予算
+      user: ユーザー
+    attributes:
+      record:
+        played_date: 日付
+        price_per_play: 1回の金額
+        play_count: 回数
+      series:
+        name: シリーズ名
+      budget:
+        month: 対象月
+        amount: 予算
+      user:
+        email: メールアドレス
+        password: パスワード
+        password_confirmation: パスワード（確認）
+  devise:
+    sessions:
+      signed_in: "ログインしました"
+      signed_out: "ログアウトしました"
+      already_signed_out: "既にログアウトしてます"
+    registrations:
+      signed_up: "アカウント登録が完了しました"
+    failure:
+      already_authenticated: "既にログインしています"
+      invalid: "メールアドレスまたはパスワードが違います"
+      not_found_in_database: "メールアドレスまたはパスワードが違います"
+      unauthenticated: "ログインしてください" 

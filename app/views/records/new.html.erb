@@ -1,4 +1,7 @@
-<h1>ガチャガチャを記録する</h1>
+<% content_for :header do %>
+  <h1 class="text-xl font-bold">ガチャを記録する</h1>
+<% end %>
+
 <%= render "form", record: @record,
       initial_series_name: params.dig(:record, :series_name),
       submit_label: "記録する" %>

@@ -1,11 +1,10 @@
-<div class="flex items-center justify-center h-screen text-center">
-  <div>
-    <h1 class="text-3xl m-3">ガチャログ</h1>
-    <div class="flex space-x-4">
-      <%= link_to "会員登録", new_user_registration_path, class:"bg-sky-300 hover:bg-sky-400 font-black py-2 px-4 rounded" %>
-      <%= link_to "ログイン", new_user_session_path, class:"bg-sky-300 hover:bg-sky-400 font-black py-2 px-4 rounded" %>
+<div class="mx-auto flex max-w-xs flex-col items-center py-4">
+  <%= image_tag "logo.png", alt: "ガチャログ", class: "relative z-10 w-64" %>
+  <div class="relative -mt-8 w-full">
+    <%= image_tag "gacha.png", alt: "", class: "w-full" %>
+    <div class="absolute left-1/2 top-[30%] flex w-40 -translate-x-1/2 flex-col gap-3">
+      <%= link_to "会員登録", new_user_registration_path, class:"block rounded-full bg-sky-300 py-2 text-center font-bold shadow-md ring-3 ring-white hover:bg-sky-400 transition-colors" %>
+      <%= link_to "ログイン", new_user_session_path, class:"block rounded-full bg-white py-2 text-center font-bold shadow-md ring-3 ring-sky-300 hover:bg-sky-100 transition-colors" %>
     </div>
-      <p>仮のボタン↓</p>
-      <%= button_to "ログアウト", destroy_user_session_path, method: :delete, class: "bg-red-500 text-white px-4 py-2 rounded" %>
   </div>
 </div>

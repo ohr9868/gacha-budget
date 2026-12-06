@@ -1,13 +1,51 @@
-<% if @budget %>
-  <p>予算: <%= number_with_delimiter(@budget.amount) %>円</p>
-  <p>使った合計: <%= number_with_delimiter(@spent) %>円</p>
-  <p>残り: <%= number_with_delimiter(@remaining) %>円</p>
-  <%= link_to "予算を編集する", edit_budget_path(@budget) %>
+<div class="space-y-5 py-5">
+  <%# 今月のカード %>
+  <section class="rounded-3xl bg-white p-5">
+    <h2 class="mb-2 text-xl font-bold"><%= @month.month %>月</h2>
+    <dl>
+      <% [
+           ["支出合計", number_with_delimiter(@spent), "円"],
+           ["回数",  @play_count, "回"],
+           ["予算", (@budget ? number_with_delimiter(@budget.amount) : "未設定"), (@budget ? "円" : nil)],
+           ["残り", (@budget ? number_with_delimiter(@remaining) : "-"),          (@budget ? "円" : nil)]
+         ].each do |label, value, unit| %>
+        <div class="flex items-end justify-between border-b border-gray-800 py-2 last:border-b">
+          <dt><%= label %></dt>
+          <dd><%= value %><%= unit %></dd>
+        </div>
+      <% end %>
+    </dl>
+  </section>
 
-<% else %>
-  <p>今月の予算は未設定です</p>
-  <p>使った合計: <%= number_with_delimiter(@spent) %>円</p>
+  <%# 予算リンク %>
+  <div class="text-right">
+    <%= link_to "予算を設定する",
+          (@budget ? edit_budget_path(@budget) : new_budget_path),
+          class: "underline" %>
+  </div>
+  <%# 記録するボタン %>
+  <div class="text-center">
+    <%= link_to "記録する", new_record_path,
+          class: "inline-block w-3/4 rounded-full bg-white py-4 text-lg  font-bold shadow-md ring-4 ring-purple-100" %>
+  </div>
 
-  <%= link_to "予算を設定する", new_budget_path %>
-<% end %>
-<div><%= link_to "ガチャ記録一覧へ", records_path %></div>
+    <%# 最近の記録 %>
+  <section>
+    <h2 class="mb-1">最近の記録 <%= link_to "(一覧へ)", records_path, class: "text-sm underline" %></h2>
+    <% if @recent_records.empty? %>
+      <p class="text-sm">まだ記録がありません</p>
+    <% else %>
+      <ul>
+        <% @recent_records.each do |record| %>
+          <li class="flex justify-between gap-2">
+            <span class="flex min-w-0">
+              <span class="shrink-0">・<%= record.played_date.strftime("%-m/%-d") %>&nbsp;</span>
+              <span class="min-w-0 wrap-break-word"><%= record.series.name %></span>
+            </span>
+            <span class="shrink-0 whitespace-nowrap"><%= number_with_delimiter(record.total_price) %>円</span>
+          </li>
+        <% end %>
+      </ul>
+    <% end %>
+  </section>
+</div>

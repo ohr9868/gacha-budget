@@ -177,7 +177,7 @@ RSpec.describe "Records", type: :request do
     end
     it "自分の記録の詳細が表示される" do
       record = create(:record, series: create(:series, user: user, name: "ねこ"))
-      sign_in user 
+      sign_in user
       get record_path(record)
       expect(response).to have_http_status(:success)
       expect(response.body).to include("ねこ")

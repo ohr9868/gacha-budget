@@ -4,6 +4,12 @@
 
 <p>合計: <%= number_with_delimiter(@all_records_price) %>円</p>
 
+<div class="flex items-center justify-center gap-4 py-2">
+  <%= link_to "◀", records_path(month: @month.prev_month.strftime("%Y-%m")) %>
+  <span><%= @month.strftime("%Y年%-m月") %></span>
+  <%= link_to "▶", records_path(month: @month.next_month.strftime("%Y-%m")) %>
+</div>
+
 <% if @records.present? %>
   <table class = "w-full  table-fixed border-collapse bg-white text-center text-sm">
     <thead>

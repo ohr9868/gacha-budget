@@ -2,7 +2,7 @@
   <h1 class="text-xl font-bold">ガチャ詳細</h1>
 <% end %>
 <div class="py-3">
-  <%= link_to "一覧へ", records_path, class: "text-sm underline" %>
+  <%= link_to "一覧へ", records_path(month: @record.played_date.strftime("%Y-%m")), class: "text-sm underline" %>
 
   <table class="mt-1 w-full border-collapse bg-white">
     <% [

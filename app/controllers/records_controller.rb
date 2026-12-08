@@ -72,7 +72,7 @@ class RecordsController < ApplicationController
   rescue ArgumentError
     Date.current.beginning_of_month
   end
-  
+
   def month_param_for(record)
     record.played_date.strftime("%Y-%m")
   end

@@ -19,7 +19,7 @@ class RecordsController < ApplicationController
     @record = Record.new(record_params)
     @record.series = series
     if series&.persisted? && @record.save
-      redirect_to records_path, notice: "記録しました"
+      redirect_to records_path(month: month_param_for(@record)), notice: "記録しました"
     else
       @record.errors.add(:base, "シリーズ名を入力してください") if series_name.blank?
       @series_list = current_user.series.order(:name)
@@ -36,7 +36,7 @@ class RecordsController < ApplicationController
     @record.assign_attributes(record_params)
     @record.series = series
     if series&.persisted? && @record.save
-      redirect_to records_path, notice: "更新しました"
+      redirect_to records_path(month: month_param_for(@record)), notice: "更新しました"
     else
       @record.errors.add(:base, "シリーズ名を入力してください") if series_name.blank?
       @series_list = current_user.series.order(:name)
@@ -45,8 +45,9 @@ class RecordsController < ApplicationController
   end
 
   def destroy
+    month = month_param_for(@record)
     @record.destroy!
-    redirect_to records_path, notice: "削除しました", status: :see_other
+    redirect_to records_path(month: month), notice: "削除しました", status: :see_other
   end
 
   private
@@ -70,5 +71,9 @@ class RecordsController < ApplicationController
     @target_month ||= Date.strptime(params[:month].to_s, "%Y-%m")
   rescue ArgumentError
     Date.current.beginning_of_month
+  end
+
+  def month_param_for(record)
+    record.played_date.strftime("%Y-%m")
   end
 end

@@ -77,7 +77,7 @@ RSpec.describe "Records", type: :request do
     it "記録とシリーズが作成され、一覧に戻る" do
       sign_in user
       expect { post records_path, params: valid_params }.to change(Record, :count).by(1).and change(user.series, :count).by(1)
-      expect(response).to redirect_to(records_path)
+      expect(response).to redirect_to(records_path(month: Date.current.strftime("%Y-%m")))
     end
     it "同名のシリーズがあれば新しく作らない" do
       sign_in user
@@ -106,7 +106,7 @@ RSpec.describe "Records", type: :request do
       patch record_path(record), params: { record: { series_name: "ねこ",
         played_date: Date.current, price_per_play: 500, play_count: 2 } }
       expect(record.reload.price_per_play).to eq 500
-      expect(response).to redirect_to(records_path)
+      expect(response).to redirect_to(records_path(month: Date.current.strftime("%Y-%m")))
     end
     it "既存の別シリーズ名に移動できる" do
       sign_in user
@@ -161,7 +161,7 @@ RSpec.describe "Records", type: :request do
     it "自分の記録を削除できる" do
       sign_in user
       expect { delete record_path(record) }.to change(Record, :count).by(-1)
-      expect(response).to redirect_to(records_path)
+      expect(response).to redirect_to(records_path(month: Date.current.strftime("%Y-%m")))
     end
     it "他人の記録は削除できない" do
       other_record = create(:record)

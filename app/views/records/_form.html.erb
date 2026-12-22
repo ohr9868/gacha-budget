@@ -25,10 +25,22 @@
     </datalist>
   </div>
 
-  <div>
+  <div data-controller="amount-preset">
     <%= f.label :price_per_play, "1回の金額（円）", class: "block" %>
-    <%= f.number_field :price_per_play, min: 1, required: true, inputmode: "numeric",
-      class: "border border-gray-300 bg-white p-2 mb-3" %>
+    <%= f.number_field :price_per_play, min: 1, required: true,
+        inputmode: "numeric", placeholder: "金額を入力か選択",
+        data: { amount_preset_target: "input" },
+      class: "input border border-gray-300 bg-white p-2 mb-3" %>
+    <div class=" flex flex-wrap gap-2">
+      <% [200, 300, 400, 500, 600].each do |amount| %>
+        <button type="button"
+                data-action="amount-preset#set"
+                data-amount="<%= amount %>"
+                class="rounded-lg bg-purple-100 px-4 py-2 text-sm  transition-colors active:bg-purple-200">
+          <%= amount %>円
+        </button>
+      <% end %>
+    </div>
   </div>
 
   <div>

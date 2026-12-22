@@ -4,5 +4,8 @@
 
 import { application } from "./application"
 
+import AmountPresetController from "./amount_preset_controller"
+application.register("amount-preset", AmountPresetController)
+
 import HelloController from "./hello_controller"
 application.register("hello", HelloController)

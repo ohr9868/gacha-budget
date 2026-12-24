@@ -9,3 +9,6 @@ application.register("amount-preset", AmountPresetController)
 
 import HelloController from "./hello_controller"
 application.register("hello", HelloController)
+
+import TotalController from "./total_controller"
+application.register("total", TotalController)

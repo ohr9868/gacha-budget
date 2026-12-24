@@ -1,4 +1,4 @@
-<%= form_with model: record do |f| %>
+<%= form_with model: record, data: { controller: "total" } do |f| %>
   <% if record.errors.any? %>
     <ul>
       <% record.errors.full_messages.each do |message| %>
@@ -29,7 +29,9 @@
     <%= f.label :price_per_play, "1回の金額（円）", class: "block" %>
     <%= f.number_field :price_per_play, min: 1, required: true,
         inputmode: "numeric", placeholder: "金額を入力か選択",
-        data: { amount_preset_target: "input" },
+        data: { amount_preset_target: "input",
+                total_target: "price",
+                action: "input->total#update" },
       class: "input border border-gray-300 bg-white p-2 mb-3" %>
     <div class=" flex flex-wrap gap-2">
       <% [200, 300, 400, 500, 600].each do |amount| %>
@@ -46,9 +48,16 @@
   <div>
     <%= f.label :play_count, "回数", class: "block" %>
     <%= f.number_field :play_count, min: 1, required: true, inputmode: "numeric",
+      data: { total_target: "count", action: "input->total#update" },
       class: "border border-gray-300 bg-white p-2 mb-3" %>
   </div>
 
+  <div class="text-right">
+  合計
+  <span class="inline-block min-w-24 border-b border-gray-800 px-1"
+        data-total-target="output">0円</span>
+  </div>
+  
   <div class = "text-right px-5 mt-5">
     <%= f.submit submit_label,
     class: "rounded-full bg-white px-8 py-3  font-bold shadow-md ring-4 ring-purple-100 hover:bg-purple-200 transition-colors" %>

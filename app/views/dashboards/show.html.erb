@@ -7,11 +7,12 @@
            ["支出合計", number_with_delimiter(@spent), "円"],
            ["回数",  @play_count, "回"],
            ["予算", (@budget ? number_with_delimiter(@budget.amount) : "未設定"), (@budget ? "円" : nil)],
-           ["残り", (@budget ? number_with_delimiter(@remaining) : "-"),          (@budget ? "円" : nil)]
-         ].each do |label, value, unit| %>
+           ["残り", (@budget ? number_with_delimiter(@remaining) : "-"), 
+                    (@budget ? "円" : nil), (@budget && @remaining.negative? ? "text-red-500 font-bold" : nil)]
+         ].each do |label, value, unit, color_class| %>
         <div class="flex items-end justify-between border-b border-gray-800 py-2 last:border-b">
           <dt><%= label %></dt>
-          <dd><%= value %><%= unit %></dd>
+          <dd class="<%= color_class %>"><%= value %><%= unit %></dd>
         </div>
       <% end %>
     </dl>

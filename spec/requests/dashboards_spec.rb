@@ -30,7 +30,7 @@ RSpec.describe "Dashboards", type: :request do
       create(:record, series: series, played_date: Date.current.prev_month,
         price_per_play: 777, play_count: 1)
       get dashboard_path
-      expect(response.body).to include("<dd>0円</dd>")
+      expect(response.body).to include('<dd class="">0円</dd>')
     end
     it "他人の予算・記録は反映されない" do
       sign_in user

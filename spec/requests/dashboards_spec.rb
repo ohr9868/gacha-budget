@@ -19,9 +19,10 @@ RSpec.describe "Dashboards", type: :request do
       create(:record, series: series, played_date: Date.current,
         price_per_play: 300, play_count: 3)
       get dashboard_path
-      expect(response.body).to include("10,000円")
-      expect(response.body).to include("900円")
-      expect(response.body).to include("9,100円")
+      expect(response.body).to include("¥10,000")
+      expect(response.body).to include("¥900")
+      expect(response.body).to include("¥9,100")
+      expect(response.body).to include("予算の9%を使用")
     end
     it "先月の記録は合計に含まれない" do
       sign_in user
@@ -30,7 +31,9 @@ RSpec.describe "Dashboards", type: :request do
       create(:record, series: series, played_date: Date.current.prev_month,
         price_per_play: 777, play_count: 1)
       get dashboard_path
-      expect(response.body).to include('<dd class="">0円</dd>')
+      expect(response.body).to include("¥0")
+      expect(response.body).to include("¥10,000")
+      expect(response.body).to include("0件")
     end
     it "他人の予算・記録は反映されない" do
       sign_in user

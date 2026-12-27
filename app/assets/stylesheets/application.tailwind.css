@@ -1,8 +1,9 @@
-@import "tailwindcss";
 @import url('https://fonts.googleapis.com/css2?family=Yomogi&display=swap');
+@import "tailwindcss";
 @theme {
   --font-yomogi: "Yomogi", sans-serif;
   --color-sky-c: #EEF8FF;
+  --color-purple-c: #9675BD;
 }
 
 @layer components{

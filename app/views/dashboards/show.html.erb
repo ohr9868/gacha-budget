@@ -1,32 +1,62 @@
-<div class="space-y-5 py-5">
-  <%# 今月のカード %>
-  <section class="rounded-3xl bg-white p-5">
-    <h2 class="mb-2 text-xl font-bold"><%= @month.month %>月</h2>
-    <dl>
-      <% [
-           ["支出合計", number_with_delimiter(@spent), "円"],
-           ["回数",  @play_count, "回"],
-           ["予算", (@budget ? number_with_delimiter(@budget.amount) : "未設定"), (@budget ? "円" : nil)],
-           ["残り", (@budget ? number_with_delimiter(@remaining) : "-"),          (@budget ? "円" : nil)]
-         ].each do |label, value, unit| %>
-        <div class="flex items-end justify-between border-b border-gray-800 py-2 last:border-b">
-          <dt><%= label %></dt>
-          <dd><%= value %><%= unit %></dd>
-        </div>
-      <% end %>
-    </dl>
-  </section>
+<div class="space-y-3 py-3">
 
-  <%# 予算リンク %>
-  <div class="text-right">
-    <%= link_to "予算を設定する",
-          (@budget ? edit_budget_path(@budget) : new_budget_path),
-          class: "underline" %>
+  <section class="rounded-3xl bg-white p-5">
+    <%# 支出状況カード %>
+    <h2 class="mb-2 text-xl font-bold"><%= @month.month %>月の支出状況</h2>
+    <div class="mt-2 grid grid-cols-2 gap-2">
+    <div>
+        <p class="text-sm">今月の支出</p>
+        <p class="font-bold">¥<%= number_with_delimiter(@spent) %></p>
+      </div>
+    <div>
+    <p class="text-sm">残りの予算</p>
+        <% if @budget %>
+          <p class="font-bold <%= 'text-red-600' if @remaining.negative? %>">
+            ¥<%= number_with_delimiter(@remaining) %>
+          </p>
+        <% else %>
+          <p class="font-bold">-</p>
+        <% end %>
+      </div>
+    </div>
+    <% if @budget %>
+      <div class="mt-3 h-3 overflow-hidden rounded-full bg-purple-100">
+        <div class="h-full rounded-full <%= @usage_percent.to_i >= 100 ? 'bg-red-500' : 'bg-purple-c' %>"
+             style="width: <%= [@usage_percent.to_i, 100].min %>%"></div>
+      </div>
+      <p class="mt-1 text-right text-[10px] text-purple-500 font-bold">予算の<%= @usage_percent %>%を使用</p>
+      <div class="mt-2 border-t border-purple-100">
+        <p class="mt-2 text-sm">今月の予算 <span class="font-bold">¥<%= number_with_delimiter(@budget.amount) %></span></p>
+      </div>
+    <% else %>
+      <p class="mt-3 text-sm">今月の予算は未設定です</p>
+    <% end %>
+    <%# 予算リンク %>
+    <div class="text-right">
+      <%= link_to "予算を設定する→",
+            (@budget ? edit_budget_path(@budget) : new_budget_path),
+            class: "inline-block rounded-full bg-purple-200 text-purple-c px-3 py-1 text-xs font-bold" %>
+    </div>
+  </section>
+  
+  <div class="grid grid-cols-2 gap-3">
+    <%# 今月の記録カード %>
+    <div class="rounded-3xl bg-white p-5">
+      <p class="font-bold">今月の記録</p>
+      <p class="text-sm"><%= @record_count %>件</p>
+    </div>
+    <%# 回数カード %>
+    <div class="rounded-3xl bg-white p-5">
+      <p class="font-bold">回した回数</p>
+      <p class="text-sm"><%= @play_count %>回</p>
+    </div>
   </div>
+
+
   <%# 記録するボタン %>
   <div class="text-center">
-    <%= link_to "記録する", new_record_path,
-          class: "inline-block w-3/4 rounded-full bg-white py-4 text-lg  font-bold shadow-md ring-4 ring-purple-100" %>
+    <%= link_to "記 録 す る", new_record_path,
+          class: "block rounded-full bg-purple-c py-2 text-lg text-white font-bold shadow-md ring-4 ring-purple-100" %>
   </div>
 
     <%# 最近の記録 %>

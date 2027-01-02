@@ -7,12 +7,10 @@
         form: { 
             class: "w-3/5",
             data: { turbo_confirm: "ログアウトしますか？" } } %>
-    <%= link_to "#", class: "block w-3/5 border border-gray-400 bg-white py-2 text-center" do %>
+    <%= link_to privacy_path, class: "block w-3/5 border border-gray-400 bg-white py-2 text-center" do %>
       <span class="block">プライバシーポリシー</span>
-      <span class="block text-xm">※準備中</span>
     <% end %>
-    <%= link_to "#", class: "block w-3/5 border border-gray-400 bg-white py-2 text-center" do %>
+    <%= link_to terms_path, class: "block w-3/5 border border-gray-400 bg-white py-2 text-center" do %>
       <span class="block">利用規約</span>
-      <span class="block text-xm">※準備中</span>
     <% end %>
 </div>
